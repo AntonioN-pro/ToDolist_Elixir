@@ -7,7 +7,12 @@
 # General application configuration
 import Config
 
+config :elixir_todo_list, ElixirTodoList.Repo,
+  database: "elixir_todo_list.db",
+  priv: "priv/repo"
+
 config :elixir_todo_list,
+  ecto_repos: [ElixirTodoList.Repo],
   generators: [timestamp_type: :utc_datetime]
 
 # Configure the endpoint
