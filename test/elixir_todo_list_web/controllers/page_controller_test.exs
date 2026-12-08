@@ -3,6 +3,6 @@ defmodule ElixirTodoListWeb.PageControllerTest do
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "Minha Lista de Tarefas"
+    assert html_response(conn, 200) =~ "Minha Lista de Tarefas (com DB!)"
   end
 end

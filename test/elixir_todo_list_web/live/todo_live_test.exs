@@ -1,18 +1,25 @@
 defmodule ElixirTodoListWeb.TodoLiveTest do
-  use ElixirTodoListWeb.ConnCase, async: true
+  use ElixirTodoListWeb.ConnCase, async: false
 
   import Phoenix.LiveViewTest
 
-  test "renders initial in-memory tasks and adds a new task", %{conn: conn} do
+  test "creates task persisted with Ecto and validates blank title", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
 
+    assert has_element?(view, "#task-form")
     assert has_element?(view, "#task-list")
-    assert render(view) =~ "Comprar leite"
 
     view
-    |> element("form")
-    |> render_submit(%{title: "Estudar Elixir"})
+    |> form("#task-form", task: %{title: ""})
+    |> render_submit()
 
-    assert render(view) =~ "Estudar Elixir"
+    assert render(view) =~ "can&#39;t be blank"
+
+    view
+    |> form("#task-form", task: %{title: "Estudar LiveView com Ecto"})
+    |> render_submit()
+
+    assert render(view) =~ "Estudar LiveView com Ecto"
+    assert render(view) =~ "Tarefa salva com sucesso!"
   end
 end
