@@ -1,6 +1,6 @@
 # Todo List — Elixir e Phoenix LiveView
 
-> **Vídeo de apresentação:** [INSERIR LINK DO VÍDEO AQUI]
+> **Vídeo de apresentação:** link: https://drive.google.com/file/d/1D45BNvuoWNmsgw7EBjc7tfmKNMazLACP/view?usp=sharing
 
 Aplicação web de gerenciamento de tarefas desenvolvida como trabalho acadêmico da disciplina de Programação Funcional, utilizando Elixir, Phoenix LiveView, Ecto e SQLite.
 
